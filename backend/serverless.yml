@@ -1,0 +1,101 @@
+service: attendance-backend
+frameworkVersion: '3'
+
+provider:
+  name: aws
+  runtime: nodejs20.x
+  region: ap-northeast-1
+  environment:
+    USERS_TABLE: ${self:service}-users-${sls:stage}
+    SITES_TABLE: ${self:service}-sites-${sls:stage}
+    ATTENDANCE_TABLE: ${self:service}-attendance-${sls:stage}
+    JWT_SECRET: ${env:JWT_SECRET, 'dev-secret'}
+  httpApi:
+    cors:
+      allowedOrigins:
+        - '*'
+      allowedHeaders:
+        - Content-Type
+        - Authorization
+      allowedMethods:
+        - GET
+        - POST
+        - PUT
+        - PATCH
+        - DELETE
+        - OPTIONS
+
+plugins:
+  - serverless-offline
+
+resources:
+  Resources:
+    UsersTable:
+      Type: AWS::DynamoDB::Table
+      Properties:
+        TableName: ${self:provider.environment.USERS_TABLE}
+        BillingMode: PAY_PER_REQUEST
+        AttributeDefinitions:
+          - AttributeName: email
+            AttributeType: S
+        KeySchema:
+          - AttributeName: email
+            KeyType: HASH
+    SitesTable:
+      Type: AWS::DynamoDB::Table
+      Properties:
+        TableName: ${self:provider.environment.SITES_TABLE}
+        BillingMode: PAY_PER_REQUEST
+        AttributeDefinitions:
+          - AttributeName: siteId
+            AttributeType: S
+        KeySchema:
+          - AttributeName: siteId
+            KeyType: HASH
+    AttendanceTable:
+      Type: AWS::DynamoDB::Table
+      Properties:
+        TableName: ${self:provider.environment.ATTENDANCE_TABLE}
+        BillingMode: PAY_PER_REQUEST
+        AttributeDefinitions:
+          - AttributeName: userId
+            AttributeType: S
+          - AttributeName: date
+            AttributeType: S
+        KeySchema:
+          - AttributeName: userId
+            KeyType: HASH
+          - AttributeName: date
+            KeyType: RANGE
+
+functions:
+  register:
+    handler: dist/handlers/auth.register
+    events:
+      - httpApi:
+          path: /auth/register
+          method: post
+  login:
+    handler: dist/handlers/auth.login
+    events:
+      - httpApi:
+          path: /auth/login
+          method: post
+  sites:
+    handler: dist/handlers/sites.handler
+    events:
+      - httpApi:
+          path: /sites
+          method: any
+  attendance:
+    handler: dist/handlers/attendance.handler
+    events:
+      - httpApi:
+          path: /attendance
+          method: any
+  report:
+    handler: dist/handlers/report.handler
+    events:
+      - httpApi:
+          path: /report/preview
+          method: get

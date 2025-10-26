@@ -1,0 +1,30 @@
+{
+  "name": "attendance-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "serverless offline --noPrependStageInUrl",
+    "deploy": "serverless deploy"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.617.0",
+    "@aws-sdk/util-dynamodb": "^3.617.0",
+    "aws-jwt-verify": "^4.0.0",
+    "bcryptjs": "^2.4.3",
+    "googleapis": "^131.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "uuid": "^9.0.1"
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "^8.10.137",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/jsonwebtoken": "^9.0.5",
+    "@types/node": "^20.8.10",
+    "@types/uuid": "^9.0.7",
+    "serverless": "^3.38.0",
+    "serverless-offline": "^13.3.2",
+    "typescript": "^5.4.5"
+  }
+}

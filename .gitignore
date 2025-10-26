@@ -1,0 +1,45 @@
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build outputs / coverage
+dist/
+build/
+coverage/
+
+# Env & secrets
+.env
+.env.*
+!.env.example
+# Google service account keys (ignore in all subdirs)
+service_account.json
+**/service_account.json
+
+# Serverless / SAM / AWS local
+.serverless/
+.aws-sam/
+.aws/
+
+# Vercel
+.vercel/
+
+# Terraform
+infra/terraform/.terraform/
+infra/terraform/.terraform.lock.hcl
+infra/terraform/terraform.tfstate
+infra/terraform/terraform.tfstate.backup
+infra/terraform/*.tfvars
+infra/terraform/*.tfvars.json
+infra/terraform/lambda.zip
+
+# Python venv in old_system
+old_system/env/
+
+
